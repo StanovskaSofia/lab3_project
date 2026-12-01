@@ -35,7 +35,7 @@ def main():
                 )
             r.raise_for_status()
             got = get_label(r.json())
-        except Exception as e:
+        except (requests.RequestException, KeyError, ValueError) as e:
             got = f"ERROR: {e}"
         ok = got == exp
         passed += ok

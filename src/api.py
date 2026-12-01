@@ -19,7 +19,7 @@ from src.model import count_params, load_checkpoint
 
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "artifacts/model.pt"))
 METRICS_PATH = Path(os.getenv("METRICS_PATH", str(MODEL_PATH.parent / "metrics.json")))
-MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", 5 * 1024 * 1024))
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(5 * 1024 * 1024)))
 MAX_SECONDS = 10
 
 logging.basicConfig(
@@ -96,7 +96,7 @@ def _bad_request(msg: str) -> HTTPException:
 
 
 @app.post("/predict")
-def predict(file: UploadFile = File(...)):
+def predict(file: UploadFile = File(...)): # noqa: B008
     filename = (file.filename or "").lower()
 
     if not filename.endswith(".wav"):
@@ -129,7 +129,6 @@ def predict(file: UploadFile = File(...)):
             detail=f"Audio is empty or longer than {MAX_SECONDS}s"
         )
 
-    # latency: тільки препроцесинг + інференс (декодування файлу не рахується)
     t0 = time.perf_counter()
     x = torch.from_numpy(wav).mean(dim=1)  # у моно
     if sr != SAMPLE_RATE:
