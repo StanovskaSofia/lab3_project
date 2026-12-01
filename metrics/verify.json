@@ -1,0 +1,26 @@
+{
+  "passed": 1,
+  "total": 4,
+  "details": {
+    "yes.wav": {
+      "expected": "yes",
+      "got": "down",
+      "ok": false
+    },
+    "no.wav": {
+      "expected": "no",
+      "got": "down",
+      "ok": false
+    },
+    "up.wav": {
+      "expected": "up",
+      "got": "down",
+      "ok": false
+    },
+    "down.wav": {
+      "expected": "down",
+      "got": "down",
+      "ok": true
+    }
+  }
+}

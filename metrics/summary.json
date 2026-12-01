@@ -1,0 +1,16 @@
+{
+  "commit": "",
+  "event": "",
+  "epochs": "",
+  "accuracy": 24.75,
+  "model_size_kb": 100.1,
+  "latency_ms": {
+    "mean": 51.96,
+    "p50": 51.91,
+    "p95": 52.76
+  },
+  "golden_samples": {
+    "passed": 1,
+    "total": 4
+  }
+}

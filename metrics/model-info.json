@@ -1,0 +1,1 @@
+{"architecture":"KWSNet: 3x[Conv2d3x3+BN+ReLU+MaxPool] (16/32/64) + GAP + Dropout + Linear","classes":["yes","no","up","down"],"params":23780,"model_size_kb":100.1,"accuracy":24.75,"model_version":"1.0.0"}
