@@ -9,3 +9,4 @@ The model recognizes four classes:
 - down
 
 Built with Python, PyTorch, FastAPI and Docker.
+CI check
