@@ -26,7 +26,7 @@ env:
   EPOCHS: >-
     ${{ inputs.epochs
         || (github.event_name == 'pull_request' && '3' || '10') }}
-  MIN_ACCURACY: ${{ github.event_name == 'pull_request' && '60' || '80' }}
+  MIN_ACCURACY: ${{ github.event_name == 'pull_request' && '99' || '80' }}
 
 jobs:
   lint:

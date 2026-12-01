@@ -1,9 +1,3 @@
-# syntax=docker/dockerfile:1
-# Збірка:  docker build -t kws-api:1.0.0 .
-# CI:      docker build --build-arg EPOCHS=5 -t kws-api:ci .
-# Стратегія B (образ без моделі): docker build --target runtime-base -t kws-api:nomodel .
-
-# ================= Stage 1: trainer =================
 FROM python:3.10-slim AS trainer
 WORKDIR /build
 ENV PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -16,13 +10,10 @@ RUN pip install --no-cache-dir -r requirements-train.txt
 
 COPY src/__init__.py src/data.py src/model.py src/evaluate.py src/train.py ./src/
 
-# Навчання запускається під час docker run, а не docker build
 ENTRYPOINT ["python", "-m", "src.train"]
 CMD ["--classes", "yes", "no", "up", "down", "--epochs", "10", \
      "--seed", "42", "--out", "/artifacts"]
 
-
-# ================= Stage 2: runtime-base (без моделі) =================
 FROM python:3.10-slim AS runtime-base
 WORKDIR /app
 ENV MODEL_PATH=/app/artifacts/model.pt \
@@ -51,8 +42,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 
 CMD ["sh", "-c", "exec uvicorn src.api:app --host 0.0.0.0 --port ${PORT} --workers ${UVICORN_WORKERS}"]
 
-
-# ================= Stage 3: runtime (з «запеченою» моделлю) =================
 FROM runtime-base AS runtime
 ARG MODEL_VERSION=1.0.0
 ARG GIT_COMMIT=unknown
@@ -62,5 +51,4 @@ LABEL org.opencontainers.image.title="kws-api" \
       org.opencontainers.image.revision="${GIT_COMMIT}" \
       org.opencontainers.image.created="${BUILD_DATE}"
 
-# у фінальний образ потрапляють лише артефакти моделі
 COPY --chown=appuser:appuser artifacts/ /app/artifacts/
