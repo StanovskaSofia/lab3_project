@@ -1,9 +1,9 @@
-"""Дані: Google Speech Commands -> log-Mel спектрограми."""
 from __future__ import annotations
 
 import argparse
 import os
 from pathlib import Path
+
 import soundfile as sf
 import torch
 import torchaudio.transforms as T
@@ -11,7 +11,7 @@ from torch import nn
 from torch.utils.data import Dataset
 
 SAMPLE_RATE = 16_000
-N_SAMPLES = SAMPLE_RATE  # 1 секунда аудіо
+N_SAMPLES = SAMPLE_RATE 
 N_MELS = 40
 DEFAULT_CLASSES = ["yes", "no", "up", "down"]
 
